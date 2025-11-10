@@ -1,0 +1,305 @@
+:root {
+    --primary-color: #022759;
+    --secondary-color: #526680;
+    --background-color: #c8c8d8;
+    --header-height: 5rem;
+    --main-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* make sizing predictable to avoid overflow from padding/margins */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    max-width: 100%;
+    height: var(--header-height);
+    background: linear-gradient(
+        90deg,
+        var(--secondary-color) 0%,
+        var(--primary-color) 100%
+    );
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-family: var(--main-font);
+}
+header .header-container {
+    width: 65%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 1rem;
+    margin: 0 auto;
+    background-color: transparent;
+    box-sizing: border-box;
+}
+.container {
+    width: 65%;
+    padding: 0 1rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+h2 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+.nav-links {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+header .header-container > a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+header img {
+    max-width: 60px;
+    height: auto;
+}
+.menu-desktop {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+header li,
+button {
+    cursor: pointer;
+}
+li {
+    list-style: none;
+}
+a {
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+a:hover {
+    color: var(--secondary-color);
+}
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    position: relative;
+    cursor: pointer;
+    padding: 7px;
+    font-size: 30px;
+    line-height: 40px;
+    color: var(--secondary-color);
+    align-items: center;
+    justify-content: center;
+}
+.menu-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+.menu-btn span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    height: 30px;
+    line-height: 30px;
+    color: #fff;
+}
+.menu-btn.active img {
+    opacity: 0;
+}
+.menu-btn.active span {
+    opacity: 1;
+}
+body {
+    padding-top: var(--header-height);
+    background-color: var(--background-color);
+    font-family: var(--main-font);
+}
+#home .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+    color: var(--primary-color);
+    font-weight: 800;
+}
+#home p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
+    color: var(--secondary-color);
+}
+#teory p {
+    line-height: 1.5rem;
+    text-align: justify;
+}
+#teory a {
+    display: inline-block;
+    border: 1px solid var(--primary-color);
+    background-color: var(--secondary-color);
+    padding: 0.2rem 1rem;
+    border-radius: 8px;
+}
+#teory a:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.authors-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+.author-card {
+    background: #fff;
+    border: 1px solid var(--secondary-color);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 8px 20px rgba(2, 39, 89, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 calc(25% - 0.75rem);
+    max-width: calc(25% - 0.75rem);
+    min-width: 140px;
+    box-sizing: border-box;
+}
+.author-photo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+.author-name {
+    margin: 0;
+    color: var(--primary-color);
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.95rem;
+}
+#mentalMap .container img,
+#mentalMap img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.75rem auto;
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0.75rem 0;
+}
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border: none;
+    aspect-ratio: 16/9;
+}
+
+@media (max-width: 1000px) {
+    header .header-container {
+        width: 90%;
+        max-width: 90%;
+    }
+    .menu-desktop {
+        display: none;
+    }
+    header img {
+        max-width: 60px;
+        height: auto;
+    }
+    .header-container {
+        flex-direction: row-reverse;
+    }
+    .menu-btn {
+        display: flex;
+        background: none;
+        border: none;
+    }
+    #menu {
+        position: fixed;
+        top: 5rem;
+        left: 0;
+        width: 50%;
+        background-color: var(--secondary-color);
+        transform: translateY(-150%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        z-index: 9;
+        border-radius: 0 0 15px 15px;
+        overflow: hidden;
+    }
+    #menu li {
+        padding: 1.2rem 2rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        transform: translateY(-10px);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+    #menu:not([hidden]) {
+        transform: translateY(0);
+    }
+    #menu:not([hidden]) li {
+        transform: translateY(0);
+        opacity: 1;
+        transition-delay: 0.2s;
+    }
+    .container {
+        width: 90%;
+        max-width: 90%;
+    }
+    .author-card {
+        flex: 1 1 calc(33.333% - 1rem);
+        max-width: calc(33.333% - 1rem);
+    }
+    h2 {
+        font-size: 1.4rem;
+    }
+}
+@media (max-width: 420px) {
+    .author-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    #mentalMap .container img,
+    #mentalMap img {
+        margin: 0.5rem 0;
+    }
+    h2 {
+        font-size: 1.25rem;
+    }
+}
